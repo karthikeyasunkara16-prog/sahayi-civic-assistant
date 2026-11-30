@@ -1,0 +1,16 @@
+services:
+  sahayi-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sahayi-civic-assistant
+    ports:
+      - "8000:8000"
+    environment:
+      - MODE=${MODE:-mock}
+      - PORT=8000
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    env_file:
+      - path: .env
+        required: false
+    restart: unless-stopped

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sahayi — Universal Conversational AI Civic Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="theme-obsidian">
+
+  <!-- Ambient Radium Background Mesh Glow -->
+  <div class="ambient-glow glow-radium"></div>
+  <div class="ambient-glow glow-cyan"></div>
+
+  <!-- Top-Left Hamburger Trigger + Crisp Universal Tagline -->
+  <header class="app-top-nav">
+    <button id="menuToggleBtn" class="glass-icon-btn" aria-label="Open Settings and Profile Menu">
+      <span class="hamburger-bar"></span>
+      <span class="hamburger-bar"></span>
+      <span class="hamburger-bar"></span>
+    </button>
+    
+    <div class="app-mini-branding">
+      <div class="brand-title-line">
+        <span class="brand-sparkle">✦</span>
+        <span class="brand-name">Sahayi</span>
+        <span class="mode-pill" id="liveModeBadge">Auto-Detect</span>
+      </div>
+      <div class="brand-tagline">
+        Speak your problem. Know your documents. Practice before you visit any office.
+      </div>
+    </div>
+  </header>
+
+  <!-- Non-Overlapping Structured Vertical Screen Container -->
+  <div class="app-screen-container">
+
+    <!-- 1. TOP ZONE: DEDICATED SCROLLABLE SUBTITLES VIEWPORT -->
+    <section class="subtitles-top-zone" id="subtitlesViewport" aria-live="polite">
+      <div class="subtitles-track" id="subtitlesTrack">
+        <!-- Floating glass conversation history populates here and auto-scrolls smoothly -->
+      </div>
+    </section>
+
+    <!-- 2. MIDDLE ZONE: RADIUM GLOWING MIC ORB + CONTROLS -->
+    <main class="voice-middle-zone">
+      <div class="orb-visual-wrapper">
+        <div class="orb-radium-aura" id="orbAura"></div>
+        <button class="center-mic-orb" id="centerMicOrb" aria-label="Toggle Conversation Voice Loop">
+          <div class="orb-core-glass">
+            <span class="orb-mic-icon" id="orbIcon">🎙️</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Live Status Pill -->
+      <div class="orb-state-indicator" id="orbStatusIndicator">
+        <span class="status-pulse-dot"></span>
+        <span class="status-label-text" id="orbStatusText">Tap Start to begin conversation</span>
+      </div>
+
+      <!-- Live Interim Spoken Text Preview -->
+      <div class="live-transcript-line" id="liveTranscriptLine"></div>
+
+      <!-- Start & Pause Controls -->
+      <div class="voice-controls-row">
+        <button id="btnStartLoop" class="pill-btn btn-start">
+          <span class="btn-icon">▶</span> Start
+        </button>
+        <button id="btnPauseLoop" class="pill-btn btn-pause">
+          <span class="btn-icon">⏸</span> Pause
+        </button>
+      </div>
+
+      <!-- Quick Interactive Response Chips -->
+      <div class="quick-chips-strip" id="quickChipsStrip"></div>
+    </main>
+
+    <!-- 3. BOTTOM ZONE: MINIMAL TEXT INPUT + COMPACT EXPANDED DEMO CHIPS -->
+    <footer class="bottom-zone">
+      <form class="glass-input-form" id="auxTextForm">
+        <input 
+          type="text" 
+          id="auxTextInput" 
+          placeholder="Speak or type your civic problem in Telugu, Hindi or English..." 
+          autocomplete="off"
+        />
+        <button type="submit" class="glass-send-btn">Send</button>
+      </form>
+
+      <div class="demo-triggers-row">
+        <!-- Prominent 1-Click Video Auto-Play Demo Button -->
+        <button class="trigger-chip trigger-chip-autoplay" id="demoAutoPlayCollegeBtn" title="Records seamless 6-turn video walkthrough">
+          🎬 Auto-Play College Fee Demo (Ravi)
+        </button>
+        <button class="trigger-chip" id="demoWidowTrigger">
+          👵 Widow Pension Demo
+        </button>
+        <button class="trigger-chip" id="demoMudraTrigger">
+          🧵 Mudra Loan Demo
+        </button>
+        <button class="trigger-chip" id="demoAarogyasriTrigger">
+          🏥 Aarogyasri Demo
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Slide-Over Hamburger Drawer Menu (Glassmorphism) -->
+  <div class="drawer-overlay hidden" id="drawerOverlay"></div>
+  <aside class="glass-drawer" id="glassDrawer">
+    <div class="drawer-header">
+      <div class="drawer-title-group">
+        <h2>Settings &amp; Profile</h2>
+        <span class="drawer-sub">Customise your voice experience</span>
+      </div>
+      <button id="drawerCloseBtn" class="glass-close-btn" aria-label="Close menu">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- 1. User Profile -->
+      <div class="drawer-card">
+        <label class="drawer-label" for="userNameInput">👤 Your Name / మీ పేరు:</label>
+        <input 
+          type="text" 
+          id="userNameInput" 
+          class="drawer-input" 
+          placeholder="e.g. Ravi / Lakshmi / Fatima" 
+          value="Ravi"
+        />
+        <p class="drawer-hint">Sahayi will greet and address you by this name.</p>
+      </div>
+
+      <!-- 2. Voice & Speed Controls -->
+      <div class="drawer-card">
+        <div class="slider-head">
+          <label class="drawer-label" for="speechSpeedSlider">⚡ Speech Speed:</label>
+          <span class="speed-val-badge" id="speedValBadge">0.98x</span>
+        </div>
+        <input 
+          type="range" 
+          id="speechSpeedSlider" 
+          class="drawer-slider" 
+          min="0.75" 
+          max="1.25" 
+          step="0.05" 
+          value="0.98"
+        />
+
+        <label class="drawer-label voice-label" for="voiceSelectDropdown">🗣️ Indian Voice Selector:</label>
+        <div class="voice-row">
+          <select id="voiceSelectDropdown" class="drawer-select"></select>
+          <button id="btnTestVoice" class="drawer-mini-btn">Test</button>
+        </div>
+      </div>
+
+      <!-- 3. Language Mode Selection -->
+      <div class="drawer-card">
+        <label class="drawer-label">🌐 Language Mode:</label>
+        <div class="lang-grid" id="drawerLangGrid">
+          <button class="drawer-pill-opt active" data-lang="auto">Auto-Detect (Voice)</button>
+          <button class="drawer-pill-opt" data-lang="te-IN">తెలుగు (Telugu)</button>
+          <button class="drawer-pill-opt" data-lang="hi-IN">हिंदी (Hindi)</button>
+          <button class="drawer-pill-opt" data-lang="en-IN">English</button>
+        </div>
+      </div>
+
+      <!-- 4. Screen-Free Mode Toggle -->
+      <div class="drawer-card toggle-card">
+        <div class="toggle-text-block">
+          <span class="drawer-label">👁️ Screen-Free Mode</span>
+          <p class="drawer-hint">Hides background text bubbles for 100% voice-only experience.</p>
+        </div>
+        <label class="switch-ui">
+          <input type="checkbox" id="screenFreeSwitch">
+          <span class="switch-slider"></span>
+        </label>
+      </div>
+
+      <!-- 5. Conversation History & Reset -->
+      <div class="drawer-card">
+        <div class="history-head">
+          <label class="drawer-label">📜 Session Transcript Log</label>
+          <button id="btnClearSession" class="drawer-danger-btn">Clear &amp; Reset</button>
+        </div>
+        <div class="drawer-transcript-box" id="drawerTranscriptBox">
+          <p class="empty-log-text">No conversation turns yet.</p>
+        </div>
+      </div>
+
+      <!-- 6. Responsible AI Disclaimer -->
+      <div class="drawer-disclaimer">
+        ⚠️ <strong>Civic Verification Disclaimer:</strong> Sahayi is an AI civic assistant for demonstration and official interview rehearsal. Scheme eligibility criteria, required documents, and benefit amounts vary by state and local jurisdiction. Citizens must always verify information through official government portals (e.g. Jnanabhumi, MeeSeva, PM Mudra, National Social Assistance) or authorized public offices.
+      </div>
+    </div>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
